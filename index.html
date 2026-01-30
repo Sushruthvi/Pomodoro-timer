@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+    }
+    .card {
+      background: #16213e;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      text-align: center;
+      min-width: 280px;
+    }
+    .timer {
+      font-size: 4rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin: 1rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .message { font-size: 1.25rem; min-height: 1.5em; color: #e94560; }
+    .progress-wrap {
+      height: 8px;
+      background: #0f3460;
+      border-radius: 4px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #e94560;
+      border-radius: 4px;
+      width: 100%;
+      transition: width 0.3s ease;
+    }
+    .duration-row { margin-bottom: 0.5rem; }
+    .duration-row label { margin-right: 0.5rem; }
+    .duration-row select { padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 1rem; background: #0f3460; color: #eee; border: 1px solid #1a4a7a; }
+    .presets { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .presets button { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .presets .preset-work { background: #e94560; color: white; }
+    .presets .preset-short { background: #0f3460; color: #eee; }
+    .presets .preset-long { background: #1a4a7a; color: #eee; }
+    .stats { font-size: 0.9rem; color: #aaa; margin-top: 0.5rem; }
+    .controls { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    #start { background: #e94560; color: white; font-weight: 600; }
+    #start:hover { background: #ff6b6b; }
+    #pause, #reset, #mute { background: #0f3460; color: #eee; }
+    #pause:hover, #reset:hover, #mute:hover { background: #1a4a7a; }
+    #mute.muted { opacity: 0.6; }
+    #notifyBtn { background: #2d5a3d; color: #eee; }
+    #notifyBtn:hover { background: #3d7a4d; }
+    #notifyBtn.granted { opacity: 0.7; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 style="margin:0; font-size:1.5rem;">Pomodoro Timer</h1>
+    <div class="duration-row">
+      <label for="duration">Duration:</label>
+      <select id="duration">
+        <option value="5">5 min</option>
+        <option value="15">15 min</option>
+        <option value="25" selected>25 min</option>
+        <option value="45">45 min</option>
+      </select>
+    </div>
+    <div class="presets">
+      <button type="button" class="preset-work" data-min="25">Work (25)</button>
+      <button type="button" class="preset-short" data-min="5">Short break (5)</button>
+      <button type="button" class="preset-long" data-min="15">Long break (15)</button>
+    </div>
+    <div class="timer" id="display">25:00</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="message" id="message"></div>
+    <div class="stats">Pomodoros completed: <span id="sessionCount">0</span></div>
+    <audio id="alarm" preload="auto"></audio>
+    <div class="controls">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+      <button id="mute" type="button" title="Mute alarm">🔔 Mute</button>
+      <button id="notifyBtn" type="button" title="Enable browser notifications">Notify</button>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
